@@ -22,42 +22,42 @@ Ubuntu Server (`ubuntu-s2`), Docker, Python, Gemini API (`gemini-3.5-flash-lite`
 
 ![AI Security Monitoring Architecture](screenshots/AI-Architecture.png)
 
-Deployed the containerized Gemini application on Ubuntu Server, protected API credentials, and configured persistent JSONL audit logging.
+# Deployed the containerized Gemini application on Ubuntu Server, protected API credentials, and configured persistent JSONL audit logging.
 
 
 ![AI Security Policy Enforcement Tests](screenshots/ai-security-policy-enforcement-tests.png)
 
-Terminal evidence showing Docker-based access control (username allowlisting) inside the containerized CLI application, suspicious-prompt blocking, and successful Gemini API execution.
+# Terminal evidence showing Docker-based access control (username allowlisting) inside the containerized CLI application, suspicious-prompt blocking, and successful Gemini API execution.
 
 
 ![AI Authentication, Policy, and Prompt Length Limit Validation](screenshots/ai-auth-policy-and-length-limit-validation.png)
 
-A 2,001-character prompt was blocked, with the length_limit policy decision recorded in the audit log.
+# A 2,001-character prompt was blocked, with the length_limit policy decision recorded in the audit log.
 
 
 ![AI Authentication and Prompt Policy Enforcement](screenshots/ai-auth-and-prompt-policy-enforcement.png)
 
-Application output showing successful authentication, blocked suspicious prompt, and a prompt matching the `password` flagged pattern that reached the model and returns a refusal response
+# Application output showing successful authentication, blocked suspicious prompt, and a prompt matching the `password` flagged pattern that reached the model and returns a refusal response
 
 
 ![Splunk AI Security Policy Violation Detection](screenshots/splunk-ai-security-policy-violation-detection.png)
 
-Validated 6 Splunk detections covering blocked prompts, flagged patterns, unauthorized access, and prompt-length violations.
+# Validated 6 Splunk detections covering blocked prompts, flagged patterns, unauthorized access, and prompt-length violations.
 
 
 ![Combined Detection Validation](screenshots/splunk-ai-security-combined-detection-validation.png)
 
-Forwarded application audit telemetry to Splunk and validated searches, including policy violations and anomalous tool-result sequences.
+# Forwarded application audit telemetry to Splunk and validated searches, including policy violations and anomalous tool-result sequences.
 
 
 ![Guest Access Investigation](screenshots/guest-access-investigation.png)
 
-Investigated unauthorized guest activity and confirmed access was denied, with no successful guest activity identified in the reviewed application logs.
+# Investigated unauthorized guest activity and confirmed access was denied, with no successful guest activity identified in the reviewed application logs.
 
 
 ![Tool Calling and Audit Logging Validation](screenshots/ai-tool-calling-and-audit-logging-validation.png)
 
-Application shows function calling and confirmed tool invocation and result hashes were recorded in the audit log.
+# Application shows function calling and confirmed tool invocation and result hashes were recorded in the audit log.
 
 
 ## Additional Security Event Validation
