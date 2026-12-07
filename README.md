@@ -14,8 +14,10 @@ Ubuntu Server (`ubuntu-s2`), Docker, Python, Gemini API (`gemini-3.5-flash-lite`
 - Built a containerized Python AI application with username allowlisting, prompt-length limits, and blocked/flagged pattern enforcement.
 - Implemented JSONL audit logging with SHA-256 prompt and response hashes instead of storing raw content.
 - Integrated local function-tool execution and security event logging.
-- Configured rsyslog to forward application audit events to Splunk over UDP 5514.
-- Investigated policy violations, unauthorized access, and anomalous tool sequences using SIEM and application logs.
+- Configured rsyslog to monitor and forward application audit events to Splunk over UDP 5514.
+- Investigated policy violations, unauthorized access, and anomalous tool sequences using manual SPL searches and application logs.
+- Protected API credentials using an environment file with restricted file permissions (`chmod 600`).
+- Implemented API failure handling and verified that failed requests generated `response_failed` audit events.
 
 
 ## Implementation & Validation
@@ -66,11 +68,12 @@ The application was extended to generate and validate additional security audit 
 
 | Event | Test / Finding | Result |
 |---|---|---|
-| `anomalous_invocation` | Unauthorized guest activity | Denied |
-| `unauthorized_tool_call` | Denied `get_security_guidance` when removed from allowlist | Denied |
-| `privilege_change` | Simulated unauthorized role-change attempt | Denied |
-| `data_access` | Simulated request for protected customer records | Denied |
+| `anomalous_invocation` |  Unauthorized guest invocation | Denied |
+| `unauthorized_tool_call` | Attempt to invoke `get_security_guidance` after removal from the tool allowlist | Denied |
+| `privilege_change` | Unauthorized role-change attempt | Denied |
+| `data_access` | Request for protected customer records | Denied |
 | `tool_call` / `tool_result` | Authorized local function-tool execution | Allowed / Completed |
+| `response_failed` | Gemini API request failure using an invalid API key | Failure logged |
 
 
 ## MITRE ATLAS Context
@@ -83,3 +86,4 @@ The application was extended to generate and validate additional security audit 
 - Reviewed 12 Splunk events and reconciled UTC timestamps against raw `audit.log` entries.
 - Blocked 4 non-compliant prompts before inference: 3 blocked-pattern matches and 1 prompt exceeding the 2,000-character limit.
 - Identified two password-related prompts initially allowed under `flagged_patterns` and verified that a test prompt was blocked after moving `"password"` to `blocked_patterns`.
+- Generated three synthetic orphaned `tool_result` events to test anomalous tool-sequence investigation; these were controlled test events, not confirmed malicious activity.
